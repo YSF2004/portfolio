@@ -26,7 +26,7 @@ export default function Home() {
         <div className="hero-links"><a href="#work">Selected work <ArrowIcon down /></a><a href="mailto:aitaddiyoussef1@gmail.com">Get in touch <ArrowIcon /></a></div>
         </div>
         <a className="hero-work" href="#work" aria-label="See selected work: Mimi, Kelus and Digi Moqef">
-          <Image src="/projects/hero-showcase.webp" alt="" width={1260} height={1160} preload sizes="440px" />
+          <Image src="/projects/hero-showcase.webp" alt="" width={1260} height={1160} preload sizes="(max-width: 899px) 90vw, 440px" />
         </a>
       </header>
       <section className="what-i-bring" aria-labelledby="bring-title">
@@ -50,7 +50,7 @@ export default function Home() {
       </section>
       <section className="about" id="about" aria-labelledby="about-title">
         <h2 id="about-title">About</h2>
-        <div><p>I’m Youssef, born and raised in Morocco, and a designer who builds. I enjoy taking a useful idea from its human context to a clear interface, then following it through to a working prototype.</p><p>My work spans learning tools, service booking, and visual storytelling. I care about legible typography, accessible interactions, and designing the moments between people and systems—not only the screens in front of them.</p><p>I’m most interested in product and service teams where research, design, and implementation stay close together.</p><ul className="skills" aria-label="Focus areas"><li>Product &amp; service thinking</li><li>Interface design</li><li>Functional prototyping</li></ul></div>
+        <div><p>I’m Youssef, a designer from Morocco. I take an idea from a rough question to something people can use: framed, designed in Figma, then built in code.</p><p>Building my own designs keeps me honest. Mimi is a native SwiftUI app, so its layouts had to hold up with Dynamic Type and VoiceOver. Its prices come from real data, so the interface had to say where every number came from. Kelus is a Next.js product people can use today, not a clickable mock-up.</p><p>I’m looking for product teams where research, design and engineering sit close together.</p><ul className="skills" aria-label="Tools I use"><li>Figma</li><li>SwiftUI</li><li>Next.js &amp; React</li><li>TypeScript</li><li>HTML &amp; CSS</li></ul></div>
       </section>
       <section className="contact" id="contact" aria-labelledby="contact-title"><h2 id="contact-title">Let’s build something.</h2><p>For opportunities, collaborations, or a simple hello.</p><ContactControls /><div className="social-links"><a href="https://github.com/YSF2004" target="_blank" rel="noreferrer">GitHub <ArrowIcon /></a><a href="https://www.linkedin.com/in/youssef-ait-addi-2b794b1a2/" target="_blank" rel="noreferrer">LinkedIn <ArrowIcon /></a></div></section>
     </main>

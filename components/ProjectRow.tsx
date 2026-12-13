@@ -14,11 +14,11 @@ export function ProjectRow({ project, index }: { project: Project; index: number
     <div className="project-heading"><h3 id={`${project.slug}-name`}>{project.name}</h3><span className="project-category">{project.category}</span></div>
     <p className="summary">{project.summary}</p>
     {project.demoUrl ? <a className="project-visual" href={project.demoUrl} target="_blank" rel="noreferrer" aria-label={`Visit ${project.name} website (opens in a new tab)`}>
-      <Image src={project.image} alt={`${project.name} homepage`} fill preload={index === 0} sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 808px) calc(100vw - 48px), 760px" className="project-shot" onError={() => setFailed(true)} />
+      <Image src={project.image} alt={`${project.name} screens`} width={project.width} height={project.height} preload={index === 0} sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 808px) calc(100vw - 48px), 760px" className="project-shot" onError={() => setFailed(true)} />
       {failed && <span className="image-fallback">Screenshot unavailable. Visit the website.</span>}
       <span className="preview-label">Visit website <ArrowIcon /></span>
-    </a> : <div className="project-visual" aria-label={`${project.name} homepage preview`}>
-      <Image src={project.image} alt={`${project.name} homepage`} fill preload={index === 0} sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 808px) calc(100vw - 48px), 760px" className="project-shot" onError={() => setFailed(true)} />
+    </a> : <div className="project-visual" aria-label={`${project.name} preview`}>
+      <Image src={project.image} alt={`${project.name} screens`} width={project.width} height={project.height} preload={index === 0} sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 808px) calc(100vw - 48px), 760px" className="project-shot" onError={() => setFailed(true)} />
       {failed && <span className="image-fallback">Screenshot unavailable.</span>}
     </div>}
     <div className="project-actions">

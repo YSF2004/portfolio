@@ -296,3 +296,20 @@ html { scrollbar-gutter: stable; }
  .artifact-label span, .study-shift article > span, .note-state i, .recall-state small, .system-map span, .service-spine, .blueprint-head > * { font-size: 11px; }
  .blueprint-row > *, .blueprint-row > strong { font-size: 12px; }
 }
+
+/* Project panels: every project sits on the same soft panel, screens floating inside */
+.project-visual { display: grid; place-items: center; padding: 6%; background: var(--surface); border-color: transparent; border-radius: 14px; }
+.project-shot { position: static !important; width: 100% !important; height: auto !important; max-height: 100%; object-fit: contain; border-radius: 8px; box-shadow: 0 1px 2px oklch(25% .01 65 / .08), 0 12px 32px -10px oklch(25% .02 65 / .28); }
+.mimi .project-shot { border-radius: 0; box-shadow: none; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .project-visual:hover .project-shot { transform: translateY(-4px) scale(1.01); } }
+
+/* Floating pill navigation */
+.nav-pill { position: fixed; z-index: 30; top: 33px; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in oklch, var(--paper) 82%, transparent); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 6px 24px -12px oklch(25% .02 65 / .35); font-size: 14px; }
+.nav-pill a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 999px; color: var(--muted); transition: background var(--short) var(--ease-out), color var(--short) var(--ease-out); }
+.nav-pill a:hover { color: var(--ink); }
+.nav-pill a[aria-current] { background: var(--ink); color: var(--paper); }
+@media (max-width: 600px) {
+ .nav-pill { top: auto; bottom: max(16px, env(safe-area-inset-bottom)); }
+ .nav-pill a { min-height: 44px; padding: 0 18px; }
+ main.shell { padding-bottom: 72px; }
+}

@@ -23,7 +23,7 @@ export const projects: Project[] = [
       { label: "Focus", text: "Remove the nightly “what’s for dinner?” decision for budget-minded home cooks, without hiding what a meal really costs." },
       { label: "Build", text: "SwiftUI app for iOS 18 with 80 meals, cook mode, Home and Lock Screen widgets, a shopping Live Activity, and Siri shortcuts. Not on the App Store yet." },
     ],
-    image: "/projects/mimi-app.jpg", width: 1920, height: 1280, demoUrl: null, repoUrl: null,
+    image: "/projects/mimi-phones.webp", width: 1920, height: 1280, demoUrl: null, repoUrl: null,
     caseStudy: {
       context: [
         { title: "Human friction", text: "Deciding what to cook is a small daily decision that people put off until the easiest choice is takeout. Recipe apps make it harder: they offer hundreds of options and rarely say what dinner will cost at the store." },

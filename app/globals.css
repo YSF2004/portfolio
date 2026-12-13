@@ -313,3 +313,6 @@ html { scrollbar-gutter: stable; }
  .nav-pill a { min-height: 44px; padding: 0 18px; }
  main.shell { padding-bottom: 72px; }
 }
+
+/* Mimi case study: the app's wordmark in place of a text title */
+.case-wordmark { display: block; width: auto; height: clamp(64px, 9vw, 104px); margin-top: 4px; }

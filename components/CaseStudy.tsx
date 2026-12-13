@@ -84,7 +84,7 @@ export function CaseStudy({ project }: { project: Project }) {
     <nav className="case-nav" aria-label="Case study navigation"><Link href="/#work">← Back to selected work</Link><span>Youssef AIT ADDI</span></nav>
     <header className="case-hero">
       <p className="case-eyebrow">Case study · {project.category}</p>
-      {project.slug === "kelus" ? <><h1 className="sr-only">Kelus</h1><div className="case-project-lockup"><Image src="/brands/kelus.svg" alt="" width={92} height={92} priority /><span aria-hidden="true">kelus</span></div></> : <h1>{project.name}</h1>}
+      {project.slug === "mimi" ? <><h1 className="sr-only">Mimi</h1><Image className="case-wordmark" src="/brands/mimi.svg" alt="" width={4608} height={1366} priority /></> : project.slug === "kelus" ? <><h1 className="sr-only">Kelus</h1><div className="case-project-lockup"><Image src="/brands/kelus.svg" alt="" width={92} height={92} priority /><span aria-hidden="true">kelus</span></div></> : <h1>{project.name}</h1>}
       <p>{project.summary}</p>
       <div className="case-links">
         {project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noreferrer">Visit live product <ArrowIcon /><span className="sr-only"> — opens in a new tab</span></a>}

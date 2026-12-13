@@ -115,8 +115,6 @@ h1 { margin-top: 24px; letter-spacing: -.04em; font-size: clamp(32px,4.4vw,44px)
 h3 { font-size: 22px; }
 .project-category { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
 .project-heading > span { font-size: 13px; }
-.featured-label { color: var(--accent); font-size: 12px; }
-.featured-label::before { content: ""; display: inline-block; width: 5px; height: 5px; border-radius: 50%; margin-right: 7px; background: currentColor; vertical-align: middle; }
 .summary { margin-top: 6px; max-width: 570px; }
 .project-visual { margin-top: 20px; aspect-ratio: 1.65; border-radius: 8px; }
 .project-featured .project-visual { aspect-ratio: 1.5; }
@@ -280,4 +278,21 @@ html { scrollbar-gutter: stable; }
  .artifact-arrow { min-height: 22px; transform: rotate(90deg); }
  .blueprint-grid { overflow-x: auto; }
  .blueprint-row { width: 620px; }
+}
+
+/* Hero visual: show the work on the first screen (desktop) */
+.hero-work { display: none; }
+@media (min-width: 900px) {
+ .hero { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 48px; align-items: center; }
+ .hero-copy { max-width: 620px; }
+ .hero-work { display: block; border-radius: 12px; margin: -6.35%; } /* image has 80px transparent padding for its shadow */
+ .hero-work img { display: block; width: 100%; height: auto; transition: transform 420ms var(--ease-out); }
+}
+@media (min-width: 900px) and (hover: hover) and (prefers-reduced-motion: no-preference) { .hero-work:hover img { transform: translateY(-4px); } }
+
+/* Readability: no text under 12px on small screens */
+@media (max-width: 600px) {
+ .intro-label > span, .project-category, .section-head > span, .section-kicker, .case-nav, .case-section-head p, .architecture-list span { font-size: 12px; }
+ .artifact-label span, .study-shift article > span, .note-state i, .recall-state small, .system-map span, .service-spine, .blueprint-head > * { font-size: 11px; }
+ .blueprint-row > *, .blueprint-row > strong { font-size: 12px; }
 }

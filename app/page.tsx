@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { NavBar } from "@/components/NavBar";
 import { ProjectRow } from "@/components/ProjectRow";
 import { ContactControls } from "@/components/ContactControls";
@@ -10,10 +11,15 @@ export default function Home() {
     <NavBar />
     <main id="main" className="shell">
       <header className="hero" id="top">
+        <div className="hero-copy">
         <p className="intro-label">Youssef AIT ADDI <span>Morocco · UI/UX, Product &amp; Service Design</span></p>
         <h1>Digital products,<br /><span>made human.</span></h1>
-        <p className="intro">Strategy in mind. Craft at heart. I frame messy problems around people, map the systems around them, and turn the clearest direction into functional prototypes.</p>
+        <p className="intro">I frame messy problems around people, map the systems around them, and build the answer as a working product. Most recently: Mimi, a native iPhone app that picks one dinner a day under $5 a serving.</p>
         <div className="hero-links"><a href="#work">Selected work <ArrowIcon down /></a><a href="mailto:aitaddiyoussef1@gmail.com">Get in touch <ArrowIcon /></a></div>
+        </div>
+        <a className="hero-work" href="#work" aria-label="See selected work: Mimi, Kelus and Digi Moqef">
+          <Image src="/projects/hero-showcase.webp" alt="" width={1260} height={1160} preload sizes="440px" />
+        </a>
       </header>
       <section className="what-i-bring" aria-labelledby="bring-title">
         <div><p className="section-kicker">Approach</p><h2 id="bring-title">What I bring</h2></div>

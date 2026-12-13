@@ -11,7 +11,7 @@ export function ProjectRow({ project, index }: { project: Project; index: number
   const featured = project.featured;
 
   return <article className={`project ${project.tone}${featured ? " project-featured" : ""}`} aria-labelledby={`${project.slug}-name`}>
-    <div className="project-heading"><h3 id={`${project.slug}-name`}>{project.name}</h3><span className="project-category">{featured && <span className="featured-label">Featured project</span>}{project.category}</span></div>
+    <div className="project-heading"><h3 id={`${project.slug}-name`}>{project.name}</h3><span className="project-category">{project.category}</span></div>
     <p className="summary">{project.summary}</p>
     {project.demoUrl ? <a className="project-visual" href={project.demoUrl} target="_blank" rel="noreferrer" aria-label={`Visit ${project.name} website (opens in a new tab)`}>
       <Image src={project.image} alt={`${project.name} homepage`} fill preload={index === 0} sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 808px) calc(100vw - 48px), 760px" className="project-shot" onError={() => setFailed(true)} />

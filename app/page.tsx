@@ -1,8 +1,8 @@
 import { NavBar } from "@/components/NavBar";
 import { ProjectRow } from "@/components/ProjectRow";
 import { ContactControls } from "@/components/ContactControls";
-import { ArrowIcon } from "@/components/Icons";
-import { projects } from "@/data/projects";
+import { ArrowIcon, GitHubIcon, LinkedInIcon } from "@/components/Icons";
+import { archiveProjects, featuredProjects } from "@/data/projects";
 
 export default function Home() {
   return <>
@@ -10,21 +10,34 @@ export default function Home() {
     <NavBar />
     <main id="main" className="shell">
       <header className="hero" id="top">
-        <p className="intro-label">Youssef AIT ADDI <span>Morocco · Product design & development</span></p>
-        <h1>I design interfaces.<br /><span>Then I build them.</span></h1>
-        <p className="intro">From study tools to everyday services, I turn useful ideas into working products for the web.</p>
+        <p className="intro-label">Youssef AIT ADDI <span>Morocco · UI/UX, Product &amp; Service Design</span></p>
+        <h1>Digital products,<br /><span>made human.</span></h1>
+        <p className="intro">Strategy in mind. Craft at heart. I frame messy problems around people, map the systems around them, and turn the clearest direction into functional prototypes.</p>
         <div className="hero-links"><a href="#work">Selected work <ArrowIcon down /></a><a href="mailto:aitaddiyoussef1@gmail.com">Get in touch <ArrowIcon /></a></div>
       </header>
+      <section className="what-i-bring" aria-labelledby="bring-title">
+        <div><p className="section-kicker">Approach</p><h2 id="bring-title">What I bring</h2></div>
+        <ul>
+          <li><strong>Problem framing</strong><span>Turn a vague brief into a clear question, audience, and useful constraint.</span></li>
+          <li><strong>Human-centred inquiry</strong><span>Plan research around behaviour, friction, and assumptions worth testing.</span></li>
+          <li><strong>Service &amp; system thinking</strong><span>Design beyond a screen: people, handoffs, touchpoints, and trust.</span></li>
+          <li><strong>Rapid functional prototyping</strong><span>Use code as a prototyping superpower to make interactions tangible early.</span></li>
+        </ul>
+      </section>
       <section className="work" id="work" aria-labelledby="work-title">
-        <div className="section-head"><h2 id="work-title">Selected work</h2><span className="muted">Design & development</span></div>
-        {projects.map((project, index) => <ProjectRow key={project.slug} project={project} index={index} />)}
+        <div className="section-head"><h2 id="work-title">Selected case studies</h2><span className="muted">UI/UX · Product · Service design</span></div>
+        {featuredProjects.map((project, index) => <ProjectRow key={project.slug} project={project} index={index} />)}
+      </section>
+      <section className="archive" aria-labelledby="archive-title">
+        <div className="section-head"><div><p className="section-kicker">Earlier exploration</p><h2 id="archive-title">Archive</h2></div><span className="muted">Visual direction &amp; brand storytelling</span></div>
+        {archiveProjects.map((project, index) => <ProjectRow key={project.slug} project={project} index={index + featuredProjects.length} />)}
       </section>
       <section className="about" id="about" aria-labelledby="about-title">
         <h2 id="about-title">A little about me</h2>
-        <div><p>I’m Youssef, born and raised in Morocco, and a product designer who also builds. I enjoy turning a useful idea into a clear interface, then following it through to a working product.</p><p>My work spans study tools, service booking, and the first websites that got me started. I care about legible typography, accessible interactions, and knowing when to leave something out.</p><p>I’m most interested in product teams where design and implementation stay close together.</p><ul className="skills" aria-label="Focus areas"><li>Product thinking</li><li>Interface design</li><li>Web development</li></ul></div>
+        <div><p>I’m Youssef, born and raised in Morocco, and a designer who builds. I enjoy taking a useful idea from its human context to a clear interface, then following it through to a working prototype.</p><p>My work spans learning tools, service booking, and visual storytelling. I care about legible typography, accessible interactions, and designing the moments between people and systems—not only the screens in front of them.</p><p>I’m most interested in product and service teams where research, design, and implementation stay close together.</p><ul className="skills" aria-label="Focus areas"><li>Product &amp; service thinking</li><li>Interface design</li><li>Functional prototyping</li></ul></div>
       </section>
       <section className="contact" id="contact" aria-labelledby="contact-title"><h2 id="contact-title">Have something in mind?</h2><p>For opportunities, collaborations, or a simple hello.</p><ContactControls /><div className="social-links"><a href="https://github.com/YSF2004" target="_blank" rel="noreferrer">GitHub <ArrowIcon /></a><a href="https://www.linkedin.com/in/youssef-ait-addi-2b794b1a2/" target="_blank" rel="noreferrer">LinkedIn <ArrowIcon /></a></div></section>
     </main>
-    <footer className="shell"><span>Youssef AIT ADDI <span className="muted">· Portfolio 2026</span></span><a href="#top">Back to top <ArrowIcon /></a></footer>
+    <footer className="shell"><span>Youssef AIT ADDI <span className="muted">· Portfolio 2026</span></span><div className="footer-actions"><div className="footer-socials"><a href="https://github.com/YSF2004" target="_blank" rel="noreferrer" aria-label="GitHub — opens in a new tab"><GitHubIcon /></a><a href="https://www.linkedin.com/in/youssef-ait-addi-2b794b1a2/" target="_blank" rel="noreferrer" aria-label="LinkedIn — opens in a new tab"><LinkedInIcon /></a></div><a href="#top">Back to top <ArrowIcon /></a></div></footer>
   </>;
 }

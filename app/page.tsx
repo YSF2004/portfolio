@@ -45,8 +45,8 @@ export default function Home() {
         {featuredProjects.map((project, index) => <ProjectRow key={project.slug} project={project} index={index} />)}
       </section>
       <section className="archive" aria-labelledby="archive-title">
-        <div className="section-head"><div><p className="section-kicker">Earlier exploration</p><h2 id="archive-title">Archive</h2></div><span className="muted">Visual direction &amp; brand storytelling</span></div>
-        {archiveProjects.map((project, index) => <ProjectRow key={project.slug} project={project} index={index + featuredProjects.length} />)}
+        <h2 id="archive-title">Earlier work</h2>
+        <ul className="archive-list">{archiveProjects.map((project) => <li key={project.slug}><span className="archive-name">{project.name}</span><span className="archive-meta">{project.category.replace(/^Archive · /, "")}</span><span className="archive-links">{project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noreferrer">Site <ArrowIcon /></a>}{project.repoUrl && <a href={project.repoUrl} target="_blank" rel="noreferrer">Code <ArrowIcon /></a>}</span></li>)}</ul>
       </section>
       <section className="about" id="about" aria-labelledby="about-title">
         <h2 id="about-title">About</h2>

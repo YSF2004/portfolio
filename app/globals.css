@@ -332,3 +332,21 @@ html { scrollbar-gutter: stable; }
  .hero-work { display: block; max-width: 520px; margin: 28px -5% 0; }
  .hero-work img { display: block; width: 100%; height: auto; }
 }
+
+/* Earlier work: a compact list instead of a full project row */
+.archive { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 28px 0 54px; }
+.archive h2 { margin: 0; font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.archive-list { margin: 0; padding: 0; list-style: none; }
+.archive-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.archive-name { font-weight: 600; }
+.archive-meta { color: var(--muted); font-family: var(--font-mono); font-size: 12px; }
+.archive-links { display: flex; gap: 18px; margin-left: auto; }
+.archive-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
+.archive-links svg { width: 12px; height: 12px; }
+
+/* Phone nav: solid pill, content fades out beneath it */
+@media (max-width: 600px) {
+  .nav-pill { background: var(--paper); }
+  body::after { content: ""; position: fixed; z-index: 29; left: 0; right: 0; bottom: 0; height: 96px; pointer-events: none; background: linear-gradient(to top, var(--paper) 45%, color-mix(in oklch, var(--paper) 0%, transparent)); }
+}
+@media (max-width: 600px) { .archive-links { margin-left: 0; flex-basis: 100%; } .archive { border-top: 0; padding-top: 8px; } }

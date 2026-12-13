@@ -12,6 +12,16 @@ function SectionCards({ items }: { items: CaseSection[] }) {
 }
 
 function SystemMap({ project }: { project: Project }) {
+  if (project.slug === "mimi") return <figure className="system-map mimi-map" aria-labelledby="mimi-map-caption">
+    <div className="system-map-track">
+      <div><span>01</span><strong>Today’s pick</strong><p>Decide</p></div><i aria-hidden="true">→</i>
+      <div><span>02</span><strong>Grocery list</strong><p>Plan</p></div><i aria-hidden="true">→</i>
+      <div><span>03</span><strong>Lock Screen shop</strong><p>Buy</p></div><i aria-hidden="true">→</i>
+      <div><span>04</span><strong>Cook mode</strong><p>Cook</p></div>
+    </div>
+    <figcaption id="mimi-map-caption">One loop from decision to dinner. Each step continues where the person already is: the app, the store aisle, the Lock Screen, the stove.</figcaption>
+  </figure>;
+
   if (project.slug === "kelus") return <figure className="system-map kelus-map" aria-labelledby="kelus-map-caption">
     <div className="system-map-track">
       <div><span>01</span><strong>Notes</strong><p>Capture</p></div><i aria-hidden="true">→</i>
@@ -34,6 +44,16 @@ function SystemMap({ project }: { project: Project }) {
 }
 
 function DesignArtifact({ project }: { project: Project }) {
+  if (project.slug === "mimi") return <figure className="design-artifact mimi-artifact" aria-labelledby="mimi-artifact-caption">
+    <div className="artifact-label"><span>Decision shift</span><p>From a recipe feed to one honest pick</p></div>
+    <div className="study-shift">
+      <article className="note-state"><span>Before</span><strong>A feed of recipes</strong><p>Hundreds of options, no price, and the decision still left to the person.</p><i>Recipes for you<br />— 214 results<br />— sort by: popular<br />— cost: unknown</i></article>
+      <div className="artifact-arrow" aria-hidden="true">→</div>
+      <article className="recall-state"><span>After</span><strong>Sesame tofu bowl</strong><p>$2.49 a serving · 24g protein · 30 min</p><button type="button" tabIndex={-1}>Make my list</button><small>Est. prices, Nov 2026 · BLS + Open Prices</small></article>
+    </div>
+    <figcaption id="mimi-artifact-caption">Today’s pick makes the decision and shows the math: the cost a serving, the protein, and where the price came from.</figcaption>
+  </figure>;
+
   if (project.slug === "kelus") return <figure className="design-artifact kelus-artifact" aria-labelledby="kelus-artifact-caption">
     <div className="artifact-label"><span>Interaction shift</span><p>From passive review to a next action</p></div>
     <div className="study-shift">
@@ -77,6 +97,6 @@ export function CaseStudy({ project }: { project: Project }) {
     <section className="case-section" aria-labelledby="architecture-title"><div className="case-section-head"><p>03</p><h2 id="architecture-title">System &amp; Service Architecture</h2></div><div className="architecture-content"><SystemMap project={project} /><ol className="architecture-list">{study.architecture.map((step, index) => <li key={step}><span>{String(index + 1).padStart(2, "0")}</span><p>{step}</p></li>)}</ol></div></section>
     <section className="case-section" aria-labelledby="decisions-title"><div className="case-section-head"><p>04</p><h2 id="decisions-title">Key Design Decisions &amp; Trade-offs</h2></div><div className="decision-content"><DesignArtifact project={project} /><SectionCards items={study.decisions} /></div></section>
     <section className="case-section" aria-labelledby="outcome-title"><div className="case-section-head"><p>05</p><h2 id="outcome-title">Outcome &amp; Next Iteration</h2></div><SectionCards items={study.outcome} /></section>
-    <footer className="case-footer"><Link href="/#work">Explore the other case study <ArrowIcon /></Link></footer>
+    <footer className="case-footer"><Link href="/#work">Explore more work <ArrowIcon /></Link></footer>
   </main>;
 }

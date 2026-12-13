@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://aitaddi.tech"),
   title: "Youssef AIT ADDI — UI/UX, Product & Service Design",
   alternates: { canonical: "/" },
-  openGraph: { title: "Youssef AIT ADDI — UI/UX, Product & Service Design", description: "Human-centred product and service design, brought to life through functional prototypes. Case studies: Kelus and Digi Moqef.", url: "https://aitaddi.tech", type: "website", images: [{ url: "/projects/kelus-site.jpg", alt: "Kelus study app" }] },
+  openGraph: { title: "Youssef AIT ADDI — UI/UX, Product & Service Design", description: "Human-centred product and service design, brought to life through functional prototypes. Case studies: Mimi, Kelus and Digi Moqef.", url: "https://aitaddi.tech", type: "website", images: [{ url: "/projects/kelus-site.jpg", alt: "Kelus study app" }] },
   description:
     "Portfolio of Youssef AIT ADDI: UI/UX, product, and service design grounded in problem framing, systems thinking, and functional prototyping.",
 };

@@ -304,7 +304,7 @@ html { scrollbar-gutter: stable; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .project-visual:hover .project-shot { transform: translateY(-4px) scale(1.01); } }
 
 /* Floating pill navigation */
-.nav-pill { position: fixed; z-index: 30; top: 33px; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in oklch, var(--paper) 82%, transparent); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 6px 24px -12px oklch(25% .02 65 / .35); font-size: 14px; }
+.nav-pill { position: fixed; z-index: 30; top: 33px; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in oklch, var(--paper) 94%, transparent); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 6px 24px -12px oklch(25% .02 65 / .35); font-size: 14px; }
 .nav-pill a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 999px; color: var(--muted); transition: background var(--short) var(--ease-out), color var(--short) var(--ease-out); }
 .nav-pill a:hover { color: var(--ink); }
 .nav-pill a[aria-current] { background: var(--ink); color: var(--paper); }
@@ -316,3 +316,13 @@ html { scrollbar-gutter: stable; }
 
 /* Mimi case study: the app's wordmark in place of a text title */
 .case-wordmark { display: block; width: auto; height: clamp(64px, 9vw, 104px); margin-top: 4px; }
+
+/* "How I work": principles backed by proof from the projects */
+.principles-note { margin: 10px 0 0; max-width: 220px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.what-i-bring ol.principles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 36px; margin: 0; padding: 0; list-style: none; }
+.principles li { display: grid; gap: 6px; align-content: start; padding-top: 14px; border-top: 1px solid var(--line); }
+.principles .principle-num { color: var(--accent); font-family: var(--font-mono); font-size: 12px; letter-spacing: -.03em; }
+.principles strong { font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+.principles .principle-source { display: inline-flex; align-items: center; gap: 6px; width: max-content; min-height: 32px; color: var(--ink); font-size: 13px; }
+.principles .principle-source .arrow-icon { width: 14px; height: 14px; }
+@media (max-width: 600px) { .what-i-bring ol.principles { grid-template-columns: minmax(0, 1fr); gap: 22px; } .principles-note { max-width: none; } .principles .principle-source { min-height: 44px; } }
